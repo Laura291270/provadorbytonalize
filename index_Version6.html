@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Tonalize - Provador Virtual de Bases</title>
+  <meta name="description" content="Provador virtual de bases de maquiagem — teste tons e opacidade em uma foto." />
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="container" id="root">
+    <header class="card">
+      <h1>Tonalize</h1>
+      <p>Provador virtual de bases — faça upload de uma foto e teste diferentes tons e opacidades.</p>
+    </header>
+
+    <div class="layout">
+      <main class="main card">
+        <div class="preview">
+          <div class="canvas-wrap" aria-live="polite">
+            <canvas id="photoCanvas" width="800" height="600" style="width:100%;border-radius:6px;background:#fff"></canvas>
+            <p class="muted" style="margin-top:8px">Use o painel à direita para escolher uma base, ajustar opacidade e carregar sua foto.</p>
+          </div>
+
+          <div class="controls" style="max-width:700px">
+            <div class="row">
+              <label for="fileInput">Foto (frontal):</label>
+              <input id="fileInput" type="file" accept="image/*" aria-label="Carregar foto"/>
+            </div>
+
+            <div class="row" style="align-items:center">
+              <label for="opacityRange">Opacidade:</label>
+              <input id="opacityRange" type="range" min="0" max="1" step="0.01" value="0.6" aria-label="Ajustar opacidade da base"/>
+            </div>
+
+            <div class="row" style="align-items:flex-start">
+              <label>Tons populares:</label>
+              <div class="color-grid" id="presetSwatches" role="list">
+                <!-- swatches gerados por JavaScript -->
+              </div>
+            </div>
+
+            <div class="row">
+              <label for="customColor">Cor personalizada:</label>
+              <input id="customColor" type="color" value="#d7b89a" aria-label="Escolher cor personalizada"/>
+              <button id="applyCustom" class="btn secondary" style="margin-left:8px">Aplicar</button>
+            </div>
+
+            <div class="row" style="justify-content:flex-end">
+              <button id="downloadBtn" class="btn" title="Baixar imagem com base aplicada">Baixar resultado</button>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <aside class="sidebar card">
+        <div class="section">
+          <h3>Como usar</h3>
+          <ol style="padding-left:18px; margin-top:8px" class="muted">
+            <li>Carregue uma foto com o rosto voltado para a câmera.</li>
+            <li>Escolha um tom ou use a cor personalizada.</li>
+            <li>Ajuste a opacidade para simular cobertura.</li>
+            <li>Baixe o resultado se quiser salvar.</li>
+          </ol>
+        </div>
+
+        <div class="section">
+          <h3>Observações</h3>
+          <p class="muted">Essa é uma simulação simples. Para ajustes realistas, integre segmentação facial e ferramentas de blending (WebGL / shaders).</p>
+        </div>
+
+        <div class="section">
+          <h3>Exemplo de tons</h3>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">
+            <div style="width:100%;background:#f7f2f0;border-radius:6px;padding:8px;color:#6b5a55">Brancos: #efe1d9 • #e9d2c6</div>
+            <div style="width:100%;background:#f3e6df;border-radius:6px;padding:8px;color:#6b5a55">Médios: #d7b89a • #c69f8a</div>
+            <div style="width:100%;background:#efe6e2;border-radius:6px;padding:8px;color:#6b5a55">Escuros: #aa7b63 • #8b6b61</div>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <footer>
+      Desenvolvido por Tonalize — Protótipo.
+    </footer>
+  </div>
+
+  <script src="js/app.js" defer></script>
+</body>
+</html>
